@@ -52,7 +52,8 @@ jobs:
       - name: Check out craft-i18n
         uses: actions/checkout@v7.0.1
         with:
-          repository: storytold/craft-i18n
+          repository: daiangallas-create/craft-i18n
+          ref: pt-br-deckcraft
           path: craft-i18n
       # The hosted image ships rustup: install the current stable plus the macOS target, with no new
       # action pin for one job. Cargo enforces [workspace.package] rust-version.
@@ -82,3 +83,10 @@ jobs:
         run: bash packaging/macos/nightly.sh --arch aarch64
       - name: Check the archive and the bundle's version
         run: bash packaging/macos/nightly-verify.sh --expect unsigned --input "$RUNNER_TEMP/nightly-dist/deckcraft-$DECKCRAFT_VERSION-macos-aarch64-nightly.zip"
+
+      - name: Upload the pt-BR bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: deckcraft-ptbr-macos
+          path: ${{ runner.temp }}/nightly-dist/*.zip
+          retention-days: 7
